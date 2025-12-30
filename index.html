@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card p-4 shadow" style="max-width: 400px; width:100%;">
+    <h3 class="text-center mb-3">Register</h3>
+
+    <form onsubmit="return registerValidate()">
+      <div class="mb-3">
+        <label>Username</label>
+        <input type="text" id="username" class="form-control">
+        <small class="text-danger" id="userError"></small>
+      </div>
+
+      <div class="mb-3">
+        <label>Email</label>
+        <input type="text" id="email" class="form-control">
+        <small class="text-danger" id="emailError"></small>
+      </div>
+
+      <div class="mb-3">
+        <label>Password</label>
+        <input type="password" id="password" class="form-control">
+        <small class="text-danger" id="passError"></small>
+      </div>
+
+      <button class="btn btn-primary w-100">Register</button>
+    </form>
+
+    <p class="text-center mt-3">
+      Already registered? <a href="login.html">Login</a>
+    </p>
+  </div>
+</div>
+
+<script>
+function registerValidate() {
+  let username = document.getElementById("username").value;
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+
+  let valid = true;
+
+  // clear errors
+  document.getElementById("userError").innerHTML = "";
+  document.getElementById("emailError").innerHTML = "";
+  document.getElementById("passError").innerHTML = "";
+
+// All fields mandatory
+  if (username === "" || email === "" || password === "") {
+    alert("All fields required");
+    return false;
+  }
+
+  // Username validation
+  if (username === "") {
+    document.getElementById("userError").innerHTML = "Username required";
+    valid = false;
+  }
+
+  // Email validation
+  let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if (email === "") {
+    document.getElementById("emailError").innerHTML = "Email required";
+    valid = false;
+  } else if (!email.match(emailPattern)) {
+    document.getElementById("emailError").innerHTML = "Invalid email format";
+    valid = false;
+  }
+
+  // Password validation
+  if (password === "") {
+    document.getElementById("passError").innerHTML = "Password required";
+    valid = false;
+  } else if (password.length < 6) {
+    document.getElementById("passError").innerHTML = "Minimum 6 characters";
+    valid = false;
+  }
+
+   // ✅ Save data to localStorage
+  localStorage.setItem("username", username);
+  localStorage.setItem("password", password);
+
+  if (valid) {
+    alert("Registration successful!");
+    window.location.href = "login.html";
+  }
+
+  return false;
+}
+</script>
+
+</body>
+</html>
